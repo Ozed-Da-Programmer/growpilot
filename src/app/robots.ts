@@ -1,0 +1,11 @@
+import type { MetadataRoute } from "next";
+import { appConfig } from "@/lib/config/env";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/dashboard", "/admin", "/api"] },
+    ],
+    sitemap: `${appConfig.url}/sitemap.xml`,
+  };
+}
